@@ -79,6 +79,7 @@ export const ControlBar: React.FC = () => {
               onClick={play}
               className="w-12 h-12 flex items-center justify-center bg-green-500 hover:bg-green-400 text-white rounded-xl transition-all hover:scale-105 shadow-lg shadow-green-500/30"
               title="播放"
+              data-tour-id="run-simulation"
             >
               <Play className="w-5 h-5 ml-0.5" />
             </button>
@@ -114,6 +115,7 @@ export const ControlBar: React.FC = () => {
           <button
             onClick={handleSaveSnapshot}
             className="flex items-center gap-2 px-4 py-2.5 bg-purple-500/90 hover:bg-purple-500 text-white rounded-xl transition-all hover:scale-105 shadow-lg shadow-purple-500/20 text-sm font-medium"
+            data-tour-id="save-snapshot"
           >
             <Camera className="w-4 h-4" />
             保存快照

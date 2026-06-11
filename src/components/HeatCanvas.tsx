@@ -114,6 +114,7 @@ export const HeatCanvas: React.FC = () => {
     <div
       ref={containerRef}
       className="flex-1 flex items-center justify-center bg-slate-950 overflow-hidden relative"
+      data-tour-id="heat-canvas"
       style={{
         backgroundImage: `
           radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),

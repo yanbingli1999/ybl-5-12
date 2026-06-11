@@ -91,7 +91,7 @@ export const ConfigPanel: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3" data-tour-id="boundary-config">
           <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
             <Thermometer className="w-4 h-4 text-orange-400" />
             边界温度 (°C)
@@ -118,7 +118,7 @@ export const ConfigPanel: React.FC = () => {
           </div>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3" data-tour-id="material-config">
           <h3 className="text-sm font-semibold text-slate-300 flex items-center gap-2">
             <Square className="w-4 h-4 text-purple-400" />
             材料选择
