@@ -73,13 +73,12 @@ export const ControlBar: React.FC = () => {
   return (
     <div className="h-20 bg-slate-900/95 backdrop-blur-sm border-t border-slate-700 px-6 flex items-center justify-between gap-6">
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2 bg-slate-800 rounded-xl p-1">
+        <div className="flex items-center gap-2 bg-slate-800 rounded-xl p-1" data-tour-id="run-simulation">
           {isIdle || isPaused || isFinished ? (
             <button
               onClick={play}
               className="w-12 h-12 flex items-center justify-center bg-green-500 hover:bg-green-400 text-white rounded-xl transition-all hover:scale-105 shadow-lg shadow-green-500/30"
               title="播放"
-              data-tour-id="run-simulation"
             >
               <Play className="w-5 h-5 ml-0.5" />
             </button>

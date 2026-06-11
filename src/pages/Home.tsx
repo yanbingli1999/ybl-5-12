@@ -88,7 +88,7 @@ export default function Home() {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-slate-950 overflow-hidden">
-      <header className="h-14 bg-slate-900/95 backdrop-blur-sm border-b border-slate-700 px-6 flex items-center justify-between shrink-0">
+      <header className="h-14 bg-slate-900/95 backdrop-blur-sm border-b border-slate-700 px-6 flex items-center justify-between shrink-0 relative z-20">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30">
             <Flame className="w-5 h-5 text-white" />
@@ -115,7 +115,7 @@ export default function Home() {
                   className="fixed inset-0 z-40"
                   onClick={() => setShowHelpTooltip(false)}
                 />
-                <div className="absolute right-0 mt-2 w-72 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden z-50">
+                <div className="absolute right-0 mt-2 w-72 bg-slate-800 rounded-xl shadow-2xl border border-slate-700 overflow-hidden z-[100]">
                   <div className="px-4 py-3 border-b border-slate-700">
                     <h3 className="text-sm font-semibold text-white">帮助中心</h3>
                     <p className="text-xs text-slate-400 mt-0.5">快速了解热扩散实验室</p>

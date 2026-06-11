@@ -223,12 +223,7 @@ const TourGuide: React.FC<TourGuideProps> = ({
   const step = TOUR_STEPS[currentStep];
 
   return (
-    <div className="fixed inset-0 z-[9999]">
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-200"
-        onClick={handleSkip}
-      />
-
+    <div className="fixed inset-0 z-[9999] pointer-events-none">
       {targetRect && (
         <svg
           className="absolute inset-0 w-full h-full pointer-events-none"
@@ -251,30 +246,32 @@ const TourGuide: React.FC<TourGuideProps> = ({
           <rect
             width="100%"
             height="100%"
-            fill="rgba(0, 0, 0, 0.5)"
+            fill="rgba(0, 0, 0, 0.65)"
             mask="url(#tour-mask)"
+            style={{ backdropFilter: 'blur(2px)' }}
           />
         </svg>
       )}
 
       {targetRect && (
         <div
-          className="absolute rounded-xl pointer-events-none animate-pulse"
+          className="absolute rounded-xl pointer-events-none"
           style={{
             top: targetRect.top,
             left: targetRect.left,
             width: targetRect.width,
             height: targetRect.height,
             boxShadow:
-              '0 0 0 3px rgba(59, 130, 246, 0.8), 0 0 24px rgba(59, 130, 246, 0.5), inset 0 0 24px rgba(59, 130, 246, 0.1)',
+              '0 0 0 3px rgba(59, 130, 246, 0.9), 0 0 32px rgba(59, 130, 246, 0.6), inset 0 0 24px rgba(59, 130, 246, 0.15)',
             zIndex: 2,
+            animation: 'tourPulse 2s ease-in-out infinite',
           }}
         />
       )}
 
       {tooltipPosition && (
         <div
-          className="absolute bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden"
+          className="absolute bg-slate-900 rounded-2xl shadow-2xl border border-slate-700 overflow-hidden pointer-events-auto"
           style={{
             top: tooltipPosition.top,
             left: tooltipPosition.left,
@@ -303,8 +300,8 @@ const TourGuide: React.FC<TourGuideProps> = ({
               {step.description}
             </p>
 
-            <div className="mt-5 flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
+            <div className="mt-5 space-y-4">
+              <div className="flex items-center justify-center gap-1.5">
                 {TOUR_STEPS.map((_, i) => (
                   <div
                     key={i}
@@ -322,34 +319,36 @@ const TourGuide: React.FC<TourGuideProps> = ({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                {currentStep > 0 ? (
-                  <button
-                    onClick={handlePrev}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-all"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    上一步
-                  </button>
-                ) : (
-                  <button
-                    onClick={handleSkip}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-sm font-medium transition-all"
-                  >
-                    <SkipForward className="w-4 h-4" />
-                    跳过
-                  </button>
-                )}
-
+              <div className="flex items-center justify-between">
                 <button
-                  onClick={handleNext}
-                  className="flex items-center gap-1 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all shadow-lg shadow-blue-600/30"
+                  onClick={handleSkip}
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-300 text-sm font-medium transition-all"
                 >
-                  {currentStep === TOUR_STEPS.length - 1 ? '完成' : '下一步'}
-                  {currentStep < TOUR_STEPS.length - 1 && (
-                    <ChevronRight className="w-4 h-4" />
-                  )}
+                  <SkipForward className="w-4 h-4" />
+                  跳过
                 </button>
+
+                <div className="flex items-center gap-2">
+                  {currentStep > 0 && (
+                    <button
+                      onClick={handlePrev}
+                      className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium transition-all"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      上一步
+                    </button>
+                  )}
+
+                  <button
+                    onClick={handleNext}
+                    className="flex items-center gap-1 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium transition-all shadow-lg shadow-blue-600/30"
+                  >
+                    {currentStep === TOUR_STEPS.length - 1 ? '完成' : '下一步'}
+                    {currentStep < TOUR_STEPS.length - 1 && (
+                      <ChevronRight className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -365,6 +364,14 @@ const TourGuide: React.FC<TourGuideProps> = ({
           to {
             opacity: 1;
             transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes tourPulse {
+          0%, 100% {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.9), 0 0 32px rgba(59, 130, 246, 0.6), inset 0 0 24px rgba(59, 130, 246, 0.15);
+          }
+          50% {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 1), 0 0 48px rgba(59, 130, 246, 0.8), inset 0 0 32px rgba(59, 130, 246, 0.25);
           }
         }
       `}</style>
